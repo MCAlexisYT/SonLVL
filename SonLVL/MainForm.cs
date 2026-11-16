@@ -10982,7 +10982,7 @@ namespace SonicRetro.SonLVL.GUI
 
 		Point SelectedExportColor;
 		private bool[,] exportpal_override_cache = new bool[4, 16];
-		private Color[,] exportpal_cache;
+		private Color[,] exportpal_cache = new Color[4,16];
 		private void DrawExportPalette()
 		{
 			if (!loaded) return;

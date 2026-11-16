@@ -235,10 +235,10 @@ namespace SonicRetro.SonLVL.GodotExporter.scene
 			{
 				output.Add(new List<PointF>
 				{
-					strip[0] + point,
-					strip[1] + point,
-					strip[2] + point,
-					strip[3] + point
+					PointMath.Add(strip[0], point),
+					PointMath.Add(strip[1], point),
+					PointMath.Add(strip[2], point),
+					PointMath.Add(strip[3], point)
 				});
 			}
 
@@ -286,8 +286,10 @@ namespace SonicRetro.SonLVL.GodotExporter.scene
 			};
 
 
-			List<SceneInternalResource> list = new List<SceneInternalResource>();
-			list.Add(ImageTextureScript);
+			List<SceneInternalResource> list = new List<SceneInternalResource>
+			{
+				ImageTextureScript
+			};
 			int i = 0;
 			foreach (Dictionary<Point, TileData> tiles in Tiles)
 			{

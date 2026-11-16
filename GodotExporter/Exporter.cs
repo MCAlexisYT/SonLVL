@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using SonicRetro.SonLVL.API;
 using System;
+using System.Drawing;
 using SonicRetro.SonLVL.GodotExporter.scene;
 using System.IO;
 using System.Windows.Forms;
@@ -42,11 +43,14 @@ namespace SonicRetro.SonLVL.GodotExporter
 				return;
 			}
 
-			Scene scene = new Scene();
-
-			SceneNode root_node = new SceneNode();
-			root_node.Type = "Node2D";
-			root_node.Name = "LevelGeo";
+			Scene scene = new Scene
+			{
+				RootNode = new SceneNode
+				{
+					Type = "Node2D",
+					Name = "LevelGeo"
+				}
+			};
 
 			TileSetProxy tileset = TileSetProxy.FromAllChunks();
 
@@ -78,7 +82,7 @@ namespace SonicRetro.SonLVL.GodotExporter
 					{
 						source_id = 2,
 						coord_x = 0,
-						coord_y = LevelData.Layout.BGLayout[iX, iY],
+						coord_y = (short)LevelData.Layout.BGLayout[iX, iY],
 						alternative_tile = 0,
 					};
 				}
@@ -91,14 +95,14 @@ namespace SonicRetro.SonLVL.GodotExporter
 					{
 						source_id = 0,
 						coord_x = 0,
-						coord_y = LevelData.Layout.FGLayout[iX, iY],
+						coord_y = (short)LevelData.Layout.FGLayout[iX, iY],
 						alternative_tile = 0,
 					};
 					priority_foreground.Tiles[new Point(iX, iY)] = new TileMapLayerProxy.TileMapCell
 					{
 						source_id = 0,
 						coord_x = 0,
-						coord_y = LevelData.Layout.FGLayout[iX, iY],
+						coord_y = (short)LevelData.Layout.FGLayout[iX, iY],
 						alternative_tile = 0,
 					};
 				}
