@@ -31,11 +31,13 @@ namespace SonicRetro.SonLVL.GodotExporter.scene
 
 		public ImageProxy(int width, int height, SystemColor[] palette)
 		{
+			Pixels = new byte[width * height];
 			Palette = palette;
 		}
 
 		public ImageProxy(Size size, SystemColor[] palette)
 		{
+			Pixels = new byte[size.Width * size.Height];
 			Palette = palette;
 		}
 

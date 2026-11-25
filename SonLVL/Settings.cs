@@ -131,7 +131,7 @@ namespace SonicRetro.SonLVL
 		Foreground,
 		Background,
 		Art,
-		GdExportPaletteStuff
+		GdExportStuff
 	}
 
 	public enum ArtTab

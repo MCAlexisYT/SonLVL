@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
+using System.Diagnostics;
 
 namespace SonicRetro.SonLVL.API
 {
@@ -336,10 +337,12 @@ namespace SonicRetro.SonLVL.API
 		[IniCollection(IniCollectionMode.NoSquareBrackets, StartIndex = 2)]
 		public NamedPaletteList[] ExtraPalettes { get; set; }
 		[IniName("gdexport_override_palette_overrides")]
-		[IniCollection(IniCollectionMode.NoSquareBrackets, StartIndex = 2)]
-		public bool[] GdExportOverridePaletteOverrides {get; set; }
+		[IniCollection(IniCollectionMode.SingleLine, Format = "|", StartIndex = 2)]
+		[DefaultValue(new bool[64] { false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, })]
+		public bool[] GdExportOverridePaletteOverrides { get; set; }
 		[IniName("gdexport_override_palette_colors")]
-		[IniCollection(IniCollectionMode.NoSquareBrackets, StartIndex = 2)]
+		[IniCollection(IniCollectionMode.SingleLine, Format = "|", StartIndex = 2)]
+		[DefaultValue(new ushort[64] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, })]
 		public ushort[] GdExportOverridePaletteColors {get; set; }
 		[DefaultValue(0)]
 		[IniName("waterpal")]
@@ -432,6 +435,8 @@ namespace SonicRetro.SonLVL.API
 		public string AnimatedBlocks { get; set; }
 		[IniName("layoutcopy")]
 		public LayoutCopyList LayoutCopy { get; set; }
+		[IniName("export_scene_path")]
+		public string ExportScenePath { get; set; }
 	}
 
 	[TypeConverter(typeof(StringConverter<FileInfo>))]

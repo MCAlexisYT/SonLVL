@@ -281,6 +281,8 @@ namespace SonicRetro.SonLVL.GUI
             this.tabPage5 = new System.Windows.Forms.TabPage();
             this.CollisionSelector = new SonicRetro.SonLVL.API.TileList();
             this.tabPage6 = new System.Windows.Forms.TabPage();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.LevelExportPath = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.ExportColorBlue = new System.Windows.Forms.NumericUpDown();
@@ -503,6 +505,7 @@ namespace SonicRetro.SonLVL.GUI
             this.tabPage14.SuspendLayout();
             this.tabPage5.SuspendLayout();
             this.tabPage6.SuspendLayout();
+            this.groupBox3.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ExportColorBlue)).BeginInit();
@@ -2223,15 +2226,16 @@ namespace SonicRetro.SonLVL.GUI
             // exportToolStripMenuItem1
             // 
             this.exportToolStripMenuItem1.Name = "exportToolStripMenuItem1";
-            this.exportToolStripMenuItem1.Size = new System.Drawing.Size(116, 22);
+            this.exportToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
             this.exportToolStripMenuItem1.Text = "Export";
             this.exportToolStripMenuItem1.Click += new System.EventHandler(this.exportToolStripMenuItem1_Click);
             // 
             // settingsToolStripMenuItem
             // 
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
-            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(116, 22);
+            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.settingsToolStripMenuItem.Text = "Settings";
+            this.settingsToolStripMenuItem.Click += new System.EventHandler(this.settingsToolStripMenuItem_Click);
             // 
             // transparentBackgroundToolStripMenuItem
             // 
@@ -3132,14 +3136,33 @@ namespace SonicRetro.SonLVL.GUI
             // 
             // tabPage6
             // 
+            this.tabPage6.Controls.Add(this.groupBox3);
             this.tabPage6.Controls.Add(this.groupBox2);
             this.tabPage6.Controls.Add(this.groupBox1);
             this.tabPage6.Location = new System.Drawing.Point(4, 22);
             this.tabPage6.Name = "tabPage6";
             this.tabPage6.Size = new System.Drawing.Size(650, 372);
             this.tabPage6.TabIndex = 4;
-            this.tabPage6.Text = "Export Palette";
+            this.tabPage6.Text = "Export Stuff";
             this.tabPage6.UseVisualStyleBackColor = true;
+            // 
+            // groupBox3
+            // 
+            this.groupBox3.Controls.Add(this.LevelExportPath);
+            this.groupBox3.Location = new System.Drawing.Point(359, 3);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Size = new System.Drawing.Size(213, 50);
+            this.groupBox3.TabIndex = 3;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "Level Export Path (without res://)";
+            // 
+            // LevelExportPath
+            // 
+            this.LevelExportPath.Location = new System.Drawing.Point(6, 24);
+            this.LevelExportPath.Name = "LevelExportPath";
+            this.LevelExportPath.Size = new System.Drawing.Size(201, 20);
+            this.LevelExportPath.TabIndex = 4;
+            this.LevelExportPath.TextChanged += new System.EventHandler(this.LevelExportPath_TextChanged);
             // 
             // groupBox2
             // 
@@ -4516,6 +4539,8 @@ namespace SonicRetro.SonLVL.GUI
             this.tabPage14.PerformLayout();
             this.tabPage5.ResumeLayout(false);
             this.tabPage6.ResumeLayout(false);
+            this.groupBox3.ResumeLayout(false);
+            this.groupBox3.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             this.panel4.ResumeLayout(false);
@@ -4889,5 +4914,7 @@ namespace SonicRetro.SonLVL.GUI
 		private System.Windows.Forms.NumericUpDown ExportColorGreen;
 		private System.Windows.Forms.NumericUpDown ExportColorRed;
 		private System.Windows.Forms.Panel GdExportPaletteOverridePanel;
+		private System.Windows.Forms.GroupBox groupBox3;
+		private System.Windows.Forms.TextBox LevelExportPath;
 	}
 }

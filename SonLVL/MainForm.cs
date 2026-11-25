@@ -231,6 +231,10 @@ namespace SonicRetro.SonLVL.GUI
 			lock (LogFile)
 			{
 				LogFile.AddRange(lines);
+				foreach (string line in lines)
+				{
+					Console.WriteLine(line);
+				}
 				if (LogWindow != null)
 					LogWindow.Invoke(new MethodInvoker(LogWindow.UpdateLines));
 			}
@@ -11083,6 +11087,16 @@ namespace SonicRetro.SonLVL.GUI
 					}
 					break;
 			}
+		}
+
+		private void LevelExportPath_TextChanged(object sender, EventArgs e)
+		{
+			LevelData.Level.ExportScenePath = LevelExportPath.Text;
+		}
+
+		private void settingsToolStripMenuItem_Click(object sender, EventArgs e)
+		{
+			new GdExportSettingsDialog().ShowDialog(this);
 		}
 
 		private void GdExportPaletteOverridePanel_MouseDoubleClick(object sender, MouseEventArgs e)

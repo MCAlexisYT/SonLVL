@@ -16,32 +16,8 @@ namespace SonicRetro.SonLVL.GodotExporter
 		// format: key: object definition, value: scene path (relative to GodotProjectRoot)
 		public static Dictionary<ObjectDefinition, string> ObjPaths;
 
-		// format: key: level name, value: level path (relative to GodotProjectRoot)
-		public static Dictionary<string, string> LevelPaths;
-
 		public static void Export()
 		{
-			string level_name = "";
-
-			foreach (var item in LevelData.Game.Levels)
-			{
-				if (item.Value == LevelData.Level)
-				{
-					level_name = item.Key;
-					break;
-				}
-			}
-
-			if (level_name == "")
-			{
-				MessageBox.Show(
-					"Could not find the level currently being exported in the internal \"level-name-to-scene-path\" database. Like, HOW?!",
-					"Export error",
-					MessageBoxButtons.OK,
-					MessageBoxIcon.Error
-				);
-				return;
-			}
 
 			Scene scene = new Scene
 			{
@@ -116,7 +92,7 @@ namespace SonicRetro.SonLVL.GodotExporter
 
 			string str = scene.ToString();
 
-			File.WriteAllText(Path.Combine(GodotProjectRoot, LevelPaths[level_name]), str);
+			File.WriteAllText(Path.Combine(GodotProjectRoot.Remove(GodotProjectRoot.Length - "project.godot".Length), LevelData.Level.ExportScenePath), str);
         }
     }
 }

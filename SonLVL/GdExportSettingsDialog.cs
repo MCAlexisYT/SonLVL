@@ -8,13 +8,12 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using SonicRetro.SonLVL.GodotExporter;
+using SonicRetro.SonLVL.API;
 
 namespace SonicRetro.SonLVL
 {
 	public partial class GdExportSettingsDialog : Form
 	{
-
-		private Dictionary<string, string> LevelPaths = new Dictionary<string, string>();
 
 		public GdExportSettingsDialog()
 		{
@@ -23,11 +22,7 @@ namespace SonicRetro.SonLVL
 
 		private void GdExportSettingsDialog_Load(object sender, EventArgs e)
 		{
-			LevelPaths = new Dictionary<string, string>(GodotExporter.Exporter.LevelPaths);
-			LevelSelector.Items.Clear();
-			LevelSelector.Items.AddRange(LevelPaths.Keys.ToArray());
-			LevelSelector.SelectedIndex = 0;
-			
+			ProjectRootSelector.FileName = Exporter.GodotProjectRoot;
 		}
 
 		private void CancelButton_Click(object sender, EventArgs e)
@@ -37,18 +32,13 @@ namespace SonicRetro.SonLVL
 
 		private void ApplyButton_Click(object sender, EventArgs e)
 		{
-
+			Exporter.GodotProjectRoot = ProjectRootSelector.FileName;
 		}
 
 		private void OKButton_Click(object sender, EventArgs e)
 		{
 			ApplyButton_Click(sender, e);
 			CancelButton_Click(sender, e);
-		}
-
-		private void LevelSelector_SelectedIndexChanged(object sender, EventArgs e)
-		{
-			
 		}
 	}
 }

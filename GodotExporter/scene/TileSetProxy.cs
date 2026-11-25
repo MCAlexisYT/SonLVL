@@ -49,7 +49,7 @@ namespace SonicRetro.SonLVL.GodotExporter.scene
 			int coll_layer_lrbsolid_h  = coll_layer_lrbsolid << 8;
 			TileSetProxy tileset = new TileSetProxy
 			{
-				CollisionLayers = {
+				CollisionLayers = new Dictionary<int, int>{
 					{ 0, coll_layer_topsolid },
 					{ 1, coll_layer_allsolid },
 					{ 2, coll_layer_lrbsolid },
@@ -245,23 +245,6 @@ namespace SonicRetro.SonLVL.GodotExporter.scene
 			return output;
 		}
 
-		private static SceneInternalResource ImageTextureScript = new SceneInternalResource
-		{
-			ID = "ImageTextureScript",
-			Type = "GDScript",
-			KVs =
-			{
-				{"script/source", Variant.FromPrimitive(@"
-					extends ImageTexture
-
-					@export var image: Image:
-						set(value):
-							set_image(value)
-							image = value
-				") }
-			}
-		};
-
 		public static SceneInternalResource ImageTextureResource(ImageProxy img)
 		{
 			return new SceneInternalResource
@@ -270,7 +253,21 @@ namespace SonicRetro.SonLVL.GodotExporter.scene
 				ID = img.ID + "_texture",
 				KVs =
 				{
-					{"script", Variant.FromInternalResource(ImageTextureScript) },
+					{"script", Variant.FromInternalResource(new SceneInternalResource {
+						ID = "ImageTextureScript",
+						Type = "GDScript",
+						KVs =
+						{
+							{"script/source", Variant.FromPrimitive(@"
+								extends ImageTexture
+								
+								@export var image: Image:
+									set(value):
+										set_image(value)
+										image = value
+							")}
+						}
+					}) },
 					{"image", Variant.FromInternalResource(img.ToResource()) }
 				}
 			};
@@ -288,7 +285,22 @@ namespace SonicRetro.SonLVL.GodotExporter.scene
 
 			List<SceneInternalResource> list = new List<SceneInternalResource>
 			{
-				ImageTextureScript
+				new SceneInternalResource
+				{
+					ID = "ImageTextureScript",
+					Type = "GDScript",
+					KVs =
+					{
+						{"script/source", Variant.FromPrimitive(@"
+							extends ImageTexture
+							
+							@export var image: Image:
+								set(value):
+									set_image(value)
+									image = value
+						")}
+					}
+				}
 			};
 			int i = 0;
 			foreach (Dictionary<Point, TileData> tiles in Tiles)
