@@ -259,12 +259,12 @@ namespace SonicRetro.SonLVL.GodotExporter.scene
 						KVs =
 						{
 							{"script/source", Variant.FromPrimitive(@"
-								extends ImageTexture
-								
-								@export var image: Image:
-									set(value):
-										set_image(value)
-										image = value
+extends ImageTexture
+
+@export var image: Image:
+	set(value):
+		set_image(value)
+		image = value
 							")}
 						}
 					}) },

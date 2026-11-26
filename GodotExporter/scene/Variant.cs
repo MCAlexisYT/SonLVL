@@ -936,5 +936,23 @@ namespace SonicRetro.SonLVL.GodotExporter
 		{
 			return FromVec4Array(value.ToArray());
 		}
+
+		public static Variant FromPoint(Point point)
+		{
+			return new Variant
+			{
+				Type = VariantType.VECTOR2I,
+				Vector2iValue = new Vector2i(point.X, point.Y)
+			};
+		}
+
+		public static Variant FromPointF(PointF point)
+		{
+			return new Variant
+			{
+				Type = VariantType.VECTOR2,
+				Vector2Value = new Vector2(point.X, point.Y)
+			};
+		}
 	}
 }

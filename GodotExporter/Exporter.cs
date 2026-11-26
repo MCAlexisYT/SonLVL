@@ -18,6 +18,24 @@ namespace SonicRetro.SonLVL.GodotExporter
 
 		public static void Export()
 		{
+			SceneExternalDependency object_script = new SceneExternalDependency
+			{
+				Type = "GDScript",
+				ID = "SonLVLObject",
+				Path = "res://Scripts/Misc/SonLVLObject.gd"
+			};
+			SceneExternalDependency player_scene = new SceneExternalDependency
+			{
+				Type = "PackedScene",
+				ID = "PlayerScene",
+				Path = "res://Entities/MainObjects/Player.tscn"
+			};
+			SceneExternalDependency ring_scene = new SceneExternalDependency
+			{
+				Type = "PackedScene",
+				ID = "RingScene",
+				Path = "res://Entities/Items/Ring.tscn"
+			};
 
 			Scene scene = new Scene
 			{
@@ -25,6 +43,44 @@ namespace SonicRetro.SonLVL.GodotExporter
 				{
 					Type = "Node2D",
 					Name = "LevelGeo"
+				},
+				Resources = new List<SceneInternalResource>
+				{
+					new SceneInternalResource
+					{
+						Type = "GDScript",
+						ID = "InternalLevelScript",
+						KVs = new Dictionary<string, Variant>
+						{
+							{"script/source", Variant.FromPrimitive(@"
+extends Node2D
+
+@export var object_converters: Array[SonLVLObjectConverter] = []
+var nodes: Array[SonLVLObject] = []
+
+func _for_children_recursive(node: Node, callback := Callable()) -> void:
+	callback.call(node)
+	for child in node.children:
+		_for_children_recursive(child, callback)
+
+func _ready() -> void:
+	_for_children_recursive(self, func(node: Node):
+		if node is SonLVLObject:
+			nodes.append(node)
+	)
+	for entry in nodes:
+		var new_node = object_converters[entry.id].convert(entry)
+		new_node.position = entry.position
+		entry.add_sibling(new_node)
+							")}
+						}
+					}
+				},
+				ExternalDependencies = new List<SceneExternalDependency>
+				{
+					object_script,
+					player_scene,
+					ring_scene
 				}
 			};
 
@@ -82,6 +138,32 @@ namespace SonicRetro.SonLVL.GodotExporter
 						alternative_tile = 0,
 					};
 				}
+			}
+
+			#endregion
+
+			#region rings
+
+			scene.Nodes.Add(new SceneNode
+			{
+				Type = "Node2D",
+				Name = "Rings"
+			});
+			int i = 0;
+			foreach (RingEntry ring in LevelData.Rings)
+			{
+				scene.Nodes.Add(new SceneNode
+				{
+					Type = "Node2D",
+					Instance = ring_scene,
+					KVs = new Dictionary<string, Variant>
+					{
+						{"position", Variant.FromPoint(new Point(ring.X, ring.Y))}
+					},
+					Parent = "Rings",
+					Name = "Ring" + i.ToString();
+				});
+				i++;
 			}
 
 			#endregion
