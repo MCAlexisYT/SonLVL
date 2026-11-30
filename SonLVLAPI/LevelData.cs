@@ -703,13 +703,12 @@ namespace SonicRetro.SonLVL.API
 				}
 			}
 			CurPal = 0;
-			for (int palnum = 0; palnum < Level.GdExportOverridePaletteOverrides.Length; palnum++)
+			for (int palnum = 0; palnum < 64; palnum++)
 			{
-				if (Level.GdExportOverridePaletteOverrides[palnum])
+				SonLVLColor[] palfile = SonLVLColor.Load(Level.GdExportOverridePaletteColors, Level.PaletteFormat);
+				if ((Level.GdExportOverridePaletteOverrides & (ulong)palnum) != 0)
 				{
-					SonLVLColor col = new SonLVLColor();
-					col.MDColor = Level.GdExportOverridePaletteColors[palnum];
-					GdExportPalette[palnum / 16, palnum % 16] = col;
+					GdExportPalette[palnum / 16, palnum % 16] = palfile[palnum];
 				}
 				else
 				{
@@ -2335,7 +2334,9 @@ namespace SonicRetro.SonLVL.API
 
 		public static Color GdExportPaletteToColor(int line, int index)
 		{
-			return (Level.GdExportOverridePaletteOverrides[line*16 + index]) ? GdExportPalette[line, index].RGBColor : Palette[0][line, index].RGBColor;
+			int idx = line * 16 + index;
+
+			return (GetBitIndex(Level.GdExportOverridePaletteOverrides, idx)) ? GdExportPalette[line, index].RGBColor : Palette[0][line, index].RGBColor;
 		}
 
 		public static void GdExportColorToPalette(int line, int index, Color color)
@@ -3332,6 +3333,25 @@ namespace SonicRetro.SonLVL.API
 							func(item.Value.BGLayout, x, y);
 			}
 		}
+
+		public static bool GetBitIndex(ulong number, int index)
+		{
+			return (number & (ulong)(1 << index)) != 0;
+		}
+
+		public static ulong SetBitIndex(ulong number, int index, bool value) // based on https://stackoverflow.com/a/31575755/33294205
+		{
+			ulong e = number;
+			if (value)
+			{
+				e |= (ulong)(1 << index);
+			}
+			else
+			{
+				e &= (ulong)~(1 << index);
+			}
+			return e;
+		}
 	}
 
 	public class LayoutData
@@ -3491,4 +3511,6 @@ namespace SonicRetro.SonLVL.API
 			Art = new List<byte[]>();
 		}
 	}
+
+
 }

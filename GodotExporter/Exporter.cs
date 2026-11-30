@@ -37,22 +37,14 @@ namespace SonicRetro.SonLVL.GodotExporter
 				Path = "res://Entities/Items/Ring.tscn"
 			};
 
-			Scene scene = new Scene
+			SceneInternalResource level_script = new SceneInternalResource
 			{
-				RootNode = new SceneNode
-				{
-					Type = "Node2D",
-					Name = "LevelGeo"
-				},
-				Resources = new List<SceneInternalResource>
-				{
-					new SceneInternalResource
+				Type = "GDScript",
+				ID = "InternalLevelScript",
+				KVs = new Dictionary<string, Variant>
 					{
-						Type = "GDScript",
-						ID = "InternalLevelScript",
-						KVs = new Dictionary<string, Variant>
-						{
-							{"script/source", Variant.FromPrimitive(@"
+						{"script/source", Variant.FromPrimitive(@"
+#####################################
 extends Node2D
 
 @export var object_converters: Array[SonLVLObjectConverter] = []
@@ -70,11 +62,27 @@ func _ready() -> void:
 	)
 	for entry in nodes:
 		var new_node = object_converters[entry.id].convert(entry)
-		new_node.position = entry.position
+		new_node.global_position = entry.global_position
 		entry.add_sibling(new_node)
-							")}
-						}
+#####################################
+						")}
 					}
+			};
+
+			Scene scene = new Scene
+			{
+				RootNode = new SceneNode
+				{
+					Type = "Node2D",
+					Name = "LevelGeo",
+					KVs =
+					{
+						{"script", Variant.FromInternalResource(level_script) }
+					}
+				},
+				Resources = new List<SceneInternalResource>
+				{
+					level_script
 				},
 				ExternalDependencies = new List<SceneExternalDependency>
 				{
@@ -140,6 +148,10 @@ func _ready() -> void:
 				}
 			}
 
+			scene.Nodes.Add(background.ToNode("background"));
+			scene.Nodes.Add(foreground.ToNode("foreground"));
+			scene.Nodes.Add(priority_foreground.ToNode("priority_foreground"));
+
 			#endregion
 
 			#region rings
@@ -161,16 +173,43 @@ func _ready() -> void:
 						{"position", Variant.FromPoint(new Point(ring.X, ring.Y))}
 					},
 					Parent = "Rings",
-					Name = "Ring" + i.ToString();
+					Name = "Ring" + i.ToString()
 				});
 				i++;
 			}
 
 			#endregion
 
-			scene.Nodes.Add(background.ToNode("background"));
-			scene.Nodes.Add(foreground.ToNode("foreground"));
-			scene.Nodes.Add(priority_foreground.ToNode("priority_foreground"));
+			#region objects
+
+			// the game will handle converting objects to their respective instances when loading a level
+			scene.Nodes.Add(new SceneNode
+			{
+				Type = "Node2D",
+				Name = "Objects"
+			});
+			i = 0;
+			foreach (ObjectEntry entry in LevelData.Objects)
+			{
+				scene.Nodes.Add(new SceneNode
+				{
+					Type = "SonLVLObject",
+					KVs = new Dictionary<string, Variant>
+					{
+						{"position", Variant.FromPoint(new Point(entry.X, entry.Y)) },
+						{"id", Variant.FromPrimitive(entry.ID) },
+						{"subtype", Variant.FromPrimitive(entry.SubType) },
+						{"flip_x", Variant.FromPrimitive(entry.XFlip) },
+						{"flip_y", Variant.FromPrimitive(entry.YFlip) },
+						{"script", Variant.FromExternalDependency(object_script) }
+					},
+					Parent = "Objects",
+					Name = "Object" + i.ToString()
+				});
+				i++;
+			}
+
+			#endregion
 
 			string str = scene.ToString();
 

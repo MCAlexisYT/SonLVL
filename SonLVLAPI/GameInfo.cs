@@ -337,13 +337,11 @@ namespace SonicRetro.SonLVL.API
 		[IniCollection(IniCollectionMode.NoSquareBrackets, StartIndex = 2)]
 		public NamedPaletteList[] ExtraPalettes { get; set; }
 		[IniName("gdexport_override_palette_overrides")]
-		[IniCollection(IniCollectionMode.SingleLine, Format = "|", StartIndex = 2)]
-		[DefaultValue(new bool[64] { false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, })]
-		public bool[] GdExportOverridePaletteOverrides { get; set; }
+		[DefaultValue(0)]
+		public ulong GdExportOverridePaletteOverrides { get; set; } // this is a bit mask. should avoid stack overflow
 		[IniName("gdexport_override_palette_colors")]
-		[IniCollection(IniCollectionMode.SingleLine, Format = "|", StartIndex = 2)]
-		[DefaultValue(new ushort[64] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, })]
-		public ushort[] GdExportOverridePaletteColors {get; set; }
+		[DefaultValue("")]
+		public string GdExportOverridePaletteColors {  get; set; }
 		[DefaultValue(0)]
 		[IniName("waterpal")]
 		public int WaterPalette { get; set; }

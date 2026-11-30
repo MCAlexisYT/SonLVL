@@ -10660,7 +10660,10 @@ namespace SonicRetro.SonLVL.GUI
 		// _export_checkbox_internal
 		private void _expboxint(object sender, int index, int line)
 		{
-			if (sender is CheckBox) exportpal_override_cache[line, index] = ((CheckBox)sender).Checked;
+			if (sender is CheckBox)
+			{
+				LevelData.Level.GdExportOverridePaletteOverrides = LevelData.SetBitIndex(LevelData.Level.GdExportOverridePaletteOverrides, line*16+ index, ((CheckBox)sender).Checked);
+			}
 		}
 
 		private void GdExportPaletteOverride1_CheckedChanged(object sender, EventArgs e)
