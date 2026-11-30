@@ -47,12 +47,12 @@ namespace SonicRetro.SonLVL.GodotExporter
 #####################################
 extends Node2D
 
-@export var object_converters: Array[SonLVLObjectConverter] = []
+@export var object_converters: Dictionary[int, SonLVLObjectConverter] = {}
 var nodes: Array[SonLVLObject] = []
 
 func _for_children_recursive(node: Node, callback := Callable()) -> void:
 	callback.call(node)
-	for child in node.children:
+	for child in node.get_children():
 		_for_children_recursive(child, callback)
 
 func _ready() -> void:
@@ -61,9 +61,20 @@ func _ready() -> void:
 			nodes.append(node)
 	)
 	for entry in nodes:
-		var new_node = object_converters[entry.id].convert(entry)
-		new_node.global_position = entry.global_position
-		entry.add_sibling(new_node)
+		if object_converters.has(entry.id):
+			var new_node = object_converters[entry.id].convert(entry)
+			new_node.global_position = entry.global_position
+			entry.add_sibling(new_node)
+			entry.queue_free()
+		else:
+			printerr(
+				""Attempted to convert object of unknown type %s at position Vector2(%s, %s)!"" \
+				% [
+					entry.id,
+					entry.global_position.x,
+					entry.global_position.y
+				]
+			)
 #####################################
 						")}
 					}
