@@ -10651,7 +10651,7 @@ namespace SonicRetro.SonLVL.GUI
 			{
 				for (int line = 0; line < 4; line++)
 				{
-					checkboxes[line, index].Checked = exportpal_override_cache[line, index];
+					checkboxes[line, index].Checked = LevelData.GetBitIndex(LevelData.Level.GdExportOverridePaletteOverrides, line * 16 + index);
 				}
 			}
 		}
@@ -10662,7 +10662,11 @@ namespace SonicRetro.SonLVL.GUI
 		{
 			if (sender is CheckBox)
 			{
-				LevelData.Level.GdExportOverridePaletteOverrides = LevelData.SetBitIndex(LevelData.Level.GdExportOverridePaletteOverrides, line*16+ index, ((CheckBox)sender).Checked);
+				LevelData.Level.GdExportOverridePaletteOverrides = LevelData.SetBitIndex(
+					LevelData.Level.GdExportOverridePaletteOverrides,
+					line * 16 + index,
+					((CheckBox)sender).Checked
+				);
 			}
 		}
 
