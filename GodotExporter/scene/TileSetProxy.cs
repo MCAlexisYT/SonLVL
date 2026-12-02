@@ -253,23 +253,6 @@ namespace SonicRetro.SonLVL.GodotExporter.scene
 				ID = img.ID + "_texture",
 				KVs =
 				{
-					{"script", Variant.FromInternalResource(new SceneInternalResource {
-						ID = "ImageTextureScript",
-						Type = "GDScript",
-						KVs =
-						{
-							{"script/source", Variant.FromPrimitive(@"
-############################
-extends ImageTexture
-
-@export var image: Image:
-	set(value):
-		set_image(value)
-		image = value
-############################
-							")}
-						}
-					}) },
 					{"image", Variant.FromInternalResource(img.ToResource()) }
 				}
 			};
@@ -285,25 +268,7 @@ extends ImageTexture
 			};
 
 
-			List<SceneInternalResource> list = new List<SceneInternalResource>
-			{
-				new SceneInternalResource
-				{
-					ID = "ImageTextureScript",
-					Type = "GDScript",
-					KVs =
-					{
-						{"script/source", Variant.FromPrimitive(@"
-							extends ImageTexture
-							
-							@export var image: Image:
-								set(value):
-									set_image(value)
-									image = value
-						")}
-					}
-				}
-			};
+			List<SceneInternalResource> list = new List<SceneInternalResource>{};
 			int i = 0;
 			foreach (Dictionary<Point, TileData> tiles in Tiles)
 			{
